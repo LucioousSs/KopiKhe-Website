@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kopikhe</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+
+    <div id="toast">Item ditambahkan ke keranjang!</div>
+
+    <div class="navbar-menu">
+      <header>
+        <!-- 1. Logo di Kiri -->
+        <a href="#/home" class="logo"
+          >Kopi<span style="color: #c67c4e">Khe</span></a
+        >
+
+        <!-- 2. Navigasi di Tengah -->
+        <nav class="navbar">
+          <a href="#/home" id="link-home">Home</a>
+          <a href="#/about" id="link-about">About</a>
+          <a href="#/product" id="link-product">Product</a>
+          <a href="#/contact" id="link-contact">Contact</a>
+        </nav>
+
+        <!-- 3. Icon Cart di Kanan  -->
+        <div class="header-right">
+          <a href="#/checkout" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <div id="app"></div>
+
+    <footer>
+      <p>&copy; 2025 Kopikhe. Tugas Implementasi CBD & Hash Routing.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
