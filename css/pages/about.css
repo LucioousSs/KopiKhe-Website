@@ -1,0 +1,410 @@
+/* ===========================
+   ABOUT PAGE
+   =========================== */
+
+/* Noise texture mixin via pseudo-element */
+.about-vm,
+.about-timeline,
+.about-cta {
+  position: relative;
+}
+
+.about-vm::before,
+.about-timeline::before,
+.about-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-vm > *,
+.about-timeline > *,
+.about-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero Section */
+.about-hero {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.about-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1920&auto=format&fit=crop")
+    center / cover no-repeat;
+}
+
+.about-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+.about-hero__content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 0 var(--space-md);
+  max-width: 700px;
+}
+
+.about-hero__content h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  line-height: 1.2;
+}
+
+.about-hero__content h1 span {
+  color: var(--primary-light);
+}
+
+.about-hero__content p {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+}
+
+/* Story Section */
+.about-story {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.about-story__bg {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1920&auto=format&fit=crop")
+    center / cover no-repeat;
+  background-attachment: fixed;
+}
+
+.about-story__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.about-story__content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: var(--space-xl) var(--space-md);
+  color: #fff;
+}
+
+.about-story__quote {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+  opacity: 0.95;
+}
+
+.about-story__line {
+  width: 60px;
+  height: 2px;
+  background: var(--primary);
+  margin: 0 auto var(--space-md);
+  border: none;
+}
+
+.about-story__desc {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+/* Visi Misi Section */
+.about-vm {
+  padding: var(--space-xl) 10%;
+  background: #2f2d2c;
+}
+
+.about-vm__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.about-vm__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.about-vm__card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--primary);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.about-vm__card:hover {
+  transform: translateY(-5px);
+  border-left-color: var(--primary-light);
+}
+
+.about-vm__card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(198, 124, 78, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.about-vm__card-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--primary-light);
+  stroke-width: 2;
+  fill: none;
+}
+
+.about-vm__card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: var(--space-sm);
+}
+
+.about-vm__card p,
+.about-vm__card li {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.7;
+}
+
+.about-vm__card ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.about-vm__card li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Timeline Section */
+.about-timeline {
+  padding: var(--space-xl) 10%;
+  background: linear-gradient(135deg, #2f2d2c, #3d2b1f);
+}
+
+.about-timeline__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.about-timeline__list {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Vertical line */
+.about-timeline__list::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.about-timeline__item {
+  position: relative;
+  padding-left: 72px;
+  padding-bottom: var(--space-xl);
+}
+
+.about-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Dot */
+.about-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid #2f2d2c;
+  z-index: 1;
+}
+
+.about-timeline__year {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.about-timeline__item h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.about-timeline__item p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+/* Commitment Section */
+.about-commitment {
+  position: relative;
+  padding: var(--space-xl) 10%;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1920&auto=format&fit=crop")
+    center / cover no-repeat;
+}
+
+.about-commitment__card {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 124, 78, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-xl);
+  text-align: center;
+}
+
+.about-commitment__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(198, 124, 78, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-md);
+}
+
+.about-commitment__icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--primary-light);
+  stroke-width: 2;
+  fill: none;
+}
+
+.about-commitment__card h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: var(--space-sm);
+}
+
+.about-commitment__card p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* CTA Section */
+.about-cta {
+  padding: var(--space-xl) 10%;
+  background: linear-gradient(135deg, #3d2b1f, #2f2d2c);
+  text-align: center;
+}
+
+.about-cta p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: 450px;
+  }
+
+  .about-story__bg {
+    background-attachment: scroll;
+  }
+
+  .about-vm {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .about-vm__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-vm__card {
+    padding: var(--space-md);
+  }
+
+  .about-timeline {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .about-timeline__item {
+    padding-left: 60px;
+  }
+
+  .about-commitment {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .about-commitment__card {
+    padding: var(--space-md);
+  }
+
+  .about-cta {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

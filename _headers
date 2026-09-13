@@ -1,0 +1,7 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com https://*.istockphoto.com https://1.bp.blogspot.com https://nakny.id https://tse3.mm.bing.net https://akcdn.detik.net.id https://azakopigayo.co.id https://www.static-src.com https://encrypted-tbn0.gstatic.com https://kopikita.id https://richcreme.com data:; connect-src 'self' https://wa.me
